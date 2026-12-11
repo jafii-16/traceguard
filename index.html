@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraceGuard | Transaction Graph Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><b>TRACEGUARD</b><small>GRAPH INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-link active" data-page="overview"><span>◈</span> Overview</button>
+    <button class="nav-link" data-page="accounts"><span>◎</span> Accounts</button>
+    <button class="nav-link" data-page="transactions"><span>⇄</span> Transactions</button>
+    <button class="nav-link" data-page="network"><span>⌘</span> Network graph</button>
+    <div class="side-label algorithm-label">ALGORITHM LAB</div>
+    <button class="nav-link" data-page="bfs"><span class="algo-dot bfs-dot"></span> BFS traversal</button>
+    <button class="nav-link" data-page="dfs"><span class="algo-dot dfs-dot"></span> DFS traversal</button>
+    <button class="nav-link" data-page="flow"><span class="algo-dot flow-dot"></span> Ford–Fulkerson</button>
+    <button class="nav-link" data-page="anomalies"><span>⌁</span> Anomaly rules</button>
+    <button class="nav-link" data-page="risk"><span>▤</span> Risk & recommendations</button>
+    <div class="sidebar-bottom"><div class="status-indicator"></div><div><b>LOCAL DEMO MODE</b><small>Sample transaction data</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">CYBERCRIME TRANSACTION ANALYSER</div><h1 id="page-title">Overview</h1></div>
+      <div class="top-actions"><span class="live-pill"><i></i> SYSTEM READY</span><button class="btn btn-ghost" id="reload-btn">↻ Reload sample data</button></div>
+    </header>
+
+    <section class="page active" id="page-overview">
+      <div class="hero">
+        <div><div class="eyebrow accent">GRAPH-BASED FINANCIAL PATTERN ANALYSIS</div><h2>See the connections.<br><em>Understand the flow.</em></h2><p>Explore transaction networks, compare graph algorithms, and surface unusual patterns with transparent rule-based scoring.</p></div>
+        <div class="hero-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit-core">TG</div><span class="orbit-node n1"></span><span class="orbit-node n2"></span><span class="orbit-node n3"></span><span class="orbit-node n4"></span></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-label">TOTAL ACCOUNTS</span><strong id="stat-accounts">—</strong><small>Graph nodes</small></div>
+        <div class="stat-card"><span class="stat-label">TRANSACTIONS</span><strong id="stat-transactions">—</strong><small>Directed edges</small></div>
+        <div class="stat-card"><span class="stat-label">TOTAL VALUE</span><strong id="stat-value">—</strong><small>Across sample records</small></div>
+        <div class="stat-card"><span class="stat-label">REVIEW FLAGS</span><strong id="stat-flags">—</strong><small>Score threshold ≥ 4</small></div>
+      </div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">QUICK ACCESS</span><h3>Algorithm workbench</h3></div><span class="panel-icon">⌘</span></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="bfs"><b class="q-bfs">01</b><strong>BFS</strong><small>Level-by-level traversal</small><span>Explore →</span></button>
+            <button class="quick-card" data-go="dfs"><b class="q-dfs">02</b><strong>DFS</strong><small>Depth-first path exploration</small><span>Explore →</span></button>
+            <button class="quick-card" data-go="flow"><b class="q-flow">03</b><strong>Ford–Fulkerson</strong><small>Maximum flow analysis</small><span>Explore →</span></button>
+            <button class="quick-card" data-go="anomalies"><b class="q-risk">04</b><strong>Anomaly rules</strong><small>R1–R4 pattern checks</small><span>Explore →</span></button>
+          </div>
+        </div>
+        <div class="panel note-panel"><span class="eyebrow">IMPORTANT CONTEXT</span><h3>Signals are not verdicts.</h3><p>This prototype highlights patterns that may deserve review. A high score or graph connection does not establish wrongdoing. Human review and additional evidence are required.</p><div class="note-line"><span></span> Transparent, explainable rules</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-accounts">
+      <div class="section-intro"><div><span class="eyebrow">DATA MANAGEMENT</span><h2>Account directory</h2><p>View graph nodes or add a synthetic account to the dataset.</p></div></div>
+      <div class="panel form-panel"><h3>Add account</h3><form id="account-form" class="inline-form"><label>Account number<input type="number" id="account-no" required placeholder="e.g. 1011"></label><label>Account label<input type="text" id="account-name" maxlength="31" required placeholder="e.g. Demo Account"></label><button class="btn btn-primary">＋ Add account</button></form></div>
+      <div class="panel"><div class="panel-heading"><h3>All accounts</h3><span class="count-chip" id="account-count">0 records</span></div><div class="table-wrap"><table><thead><tr><th>NODE</th><th>ACCOUNT NUMBER</th><th>ACCOUNT LABEL</th><th>TYPE</th></tr></thead><tbody id="accounts-table"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="page-transactions">
+      <div class="section-intro"><div><span class="eyebrow">DATA MANAGEMENT</span><h2>Transaction ledger</h2><p>Each transaction becomes a directed, weighted edge in the graph.</p></div></div>
+      <div class="panel form-panel"><h3>Record transaction</h3><form id="transaction-form" class="inline-form"><label>From account<select id="tx-from" required></select></label><label>To account<select id="tx-to" required></select></label><label>Amount (₹)<input type="number" id="tx-amount" min="1" required placeholder="50000"></label><button class="btn btn-primary">＋ Record</button></form></div>
+      <div class="panel"><div class="panel-heading"><h3>Transaction records</h3><span class="count-chip" id="transaction-count">0 records</span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>FROM</th><th>TO</th><th>AMOUNT</th></tr></thead><tbody id="transactions-table"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="page-network">
+      <div class="section-intro"><div><span class="eyebrow">VISUAL EXPLORER</span><h2>Transaction network</h2><p>Nodes represent accounts. Directed lines represent transactions; line thickness scales with value.</p></div><span class="legend"><i></i> Account node <i class="edge-key"></i> Transaction edge</span></div>
+      <div class="panel graph-panel"><canvas id="network-canvas"></canvas><div class="graph-foot"><span>Illustrative force-layout · drag nodes to reposition</span><span id="graph-edge-count">— edges</span></div></div>
+    </section>
+
+    <section class="page" id="page-bfs">
+      <div class="section-intro"><div><span class="eyebrow">ALGORITHM 01 · GRAPH TRAVERSAL</span><h2>Breadth-First Search</h2><p>BFS explores reachable accounts level by level using a queue.</p></div><span class="algorithm-tag bfs-tag">QUEUE · LEVEL ORDER</span></div>
+      <div class="panel algorithm-panel"><div class="control-row"><label>Starting account<select id="bfs-start"></select></label><button class="btn btn-primary" id="run-bfs">Run BFS traversal ↗</button></div><div id="bfs-output" class="empty-state">Choose a starting account and run BFS to see its traversal order and levels.</div><div class="algorithm-visual"><div class="visual-heading"><b>BFS traversal graph</b><span>Colour = discovery level · Number = visit order</span></div><canvas id="bfs-canvas" class="algorithm-canvas"></canvas></div></div>
+      <div class="explain-strip"><b>What to observe</b><span>Accounts at level 1 are direct receivers. Level 2 contains accounts reached through one intermediate account, and so on.</span></div>
+    </section>
+
+    <section class="page" id="page-dfs">
+      <div class="section-intro"><div><span class="eyebrow">ALGORITHM 02 · GRAPH TRAVERSAL</span><h2>Depth-First Search</h2><p>DFS follows a path deeply before backtracking to explore another branch.</p></div><span class="algorithm-tag dfs-tag">RECURSION · DEPTH</span></div>
+      <div class="panel algorithm-panel"><div class="control-row"><label>Starting account<select id="dfs-start"></select></label><button class="btn btn-primary" id="run-dfs">Run DFS traversal ↗</button></div><div id="dfs-output" class="empty-state">Choose a starting account and run DFS to see the visit order and depth.</div><div class="algorithm-visual"><div class="visual-heading"><b>DFS traversal graph</b><span>Colour = depth · Number = visit order</span></div><canvas id="dfs-canvas" class="algorithm-canvas"></canvas></div></div>
+      <div class="explain-strip"><b>Compare with BFS</b><span>BFS prioritizes the nearest layer; DFS prioritizes following one branch as far as possible.</span></div>
+    </section>
+
+    <section class="page" id="page-flow">
+      <div class="section-intro"><div><span class="eyebrow">ALGORITHM 03 · NETWORK FLOW</span><h2>Ford–Fulkerson</h2><p>Calculates the maximum possible flow between a selected source and destination.</p></div><span class="algorithm-tag flow-tag">AUGMENTING PATHS</span></div>
+      <div class="panel algorithm-panel"><div class="control-row"><label>Source account<select id="flow-source"></select></label><label>Destination account<select id="flow-target"></select></label><button class="btn btn-primary" id="run-flow">Calculate max flow ↗</button></div><div id="flow-output" class="empty-state">Select a source and destination to calculate maximum flow and inspect augmenting paths.</div><div class="algorithm-visual"><div class="visual-heading"><b>Maximum-flow graph</b><span>Highlighted edges belong to augmenting paths</span></div><canvas id="flow-canvas" class="algorithm-canvas"></canvas></div></div>
+      <div class="explain-strip"><b>Interpretation</b><span>Capacities are aggregated transaction amounts. Maximum flow is a network-flow measure, not a fraud verdict or a standalone detection method.</span></div>
+    </section>
+
+    <section class="page" id="page-anomalies">
+      <div class="section-intro"><div><span class="eyebrow">RULE-BASED ANALYSIS · R1–R4</span><h2>Anomaly detection</h2><p>Four separate checks from the supplied C program, each with a visible threshold.</p></div><button class="btn btn-primary" id="refresh-anomalies">Re-run checks ↗</button></div>
+      <div id="rules-grid" class="rules-grid"></div>
+      <div class="panel graph-panel"><div class="visual-heading"><b>Anomaly network graph</b><span>Red = flagged account · Edge = transaction</span></div><canvas id="anomaly-canvas" class="algorithm-canvas"></canvas></div><div class="panel"><div class="panel-heading"><h3>Account rule breakdown</h3><span class="count-chip">R1 + R2 + R3 + R4</span></div><div class="table-wrap"><table><thead><tr><th>ACCOUNT</th><th>R1 VALUE</th><th>R2 COUNT</th><th>R3 RECEIVERS</th><th>R4 PASS-THROUGH</th><th>TOTAL</th></tr></thead><tbody id="rule-table"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="page-risk">
+      <div class="section-intro"><div><span class="eyebrow">SELECTION SORT · DECISION SUPPORT</span><h2>Risk scores & recommendations</h2><p>Profiles are ranked by score, then by sent amount, matching the C program's selection-sort ranking.</p></div><button class="btn btn-primary" id="refresh-ranking">Recalculate ranking ↗</button></div>
+      <div class="panel graph-panel"><div class="visual-heading"><b>Risk score comparison</b><span>Bars are sorted from highest to lowest score</span></div><canvas id="risk-canvas" class="algorithm-canvas risk-canvas"></canvas></div><div class="panel"><div class="panel-heading"><h3>Investigation priority list</h3><span class="count-chip" id="recommend-count">—</span></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>ACCOUNT</th><th>SCORE</th><th>RISK LEVEL</th><th>SENT</th><th>RECEIVED</th><th>RECOMMENDATION</th></tr></thead><tbody id="ranking-table"></tbody></table></div></div>
+      <div class="explain-strip"><b>Scoring logic</b><span>R1 contributes 3 per high-value outgoing transaction; R2 adds 2; R3 adds 3; R4 adds 2. Scores ≥ 4 are recommended for further investigation. This is a heuristic, not a validated fraud model.</span></div>
+    </section>
+
+    <footer>TRACEGUARD <span>·</span> EDUCATIONAL GRAPH ANALYSIS PROTOTYPE <span>·</span> SYNTHETIC DEMO DATA</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
